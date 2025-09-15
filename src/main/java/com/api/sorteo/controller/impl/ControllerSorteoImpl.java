@@ -1,5 +1,6 @@
 package com.api.sorteo.controller.impl;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.beans.factory.annotation.Autowired;
@@ -10,6 +11,7 @@ import com.api.sorteo.beans.Clientes;
 import com.api.sorteo.beans.Sorteos;
 import com.api.sorteo.beans.Tickets;
 import com.api.sorteo.beans.Usuarios;
+import com.api.sorteo.beans.Ventas;
 import com.api.sorteo.beans.LoginRequest;
 import com.api.sorteo.beans.Premios;
 import com.api.sorteo.beans.RegisterRequest;
@@ -17,6 +19,7 @@ import com.api.sorteo.controller.SorteoController;
 import com.api.sorteo.service.SorteoService;
 
 import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.multipart.MultipartFile;
 
 @Component
 public class ControllerSorteoImpl implements SorteoController {
@@ -80,6 +83,20 @@ public class ControllerSorteoImpl implements SorteoController {
 	@Override
 	public ResponseEntity<List<Tickets>> getTicketsStatus(Integer sorteoId) {
 		List<Tickets> result = sorteoService.getTicketsStatus(sorteoId);
+
+		return ResponseEntity.ok(result);
+	}
+	
+	@Override
+	public ResponseEntity<Boolean> getInsertPremio(String nombre, String descripcion, String precioTicket, String totalTicket,  Date fechaSorteo,
+			MultipartFile imagen) {
+		Boolean result = sorteoService.getInsertPremio(nombre, descripcion, precioTicket, totalTicket, fechaSorteo, imagen);
+		return ResponseEntity.ok(result);
+	}
+	
+	@Override
+	public ResponseEntity<List<Ventas>> getVentas(Integer premioId) {
+		List<Ventas> result = sorteoService.getVentas(premioId);
 
 		return ResponseEntity.ok(result);
 	}

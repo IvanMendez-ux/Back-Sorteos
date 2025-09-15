@@ -7,7 +7,7 @@ import lombok.Setter;
 @Getter
 @Setter
 public class RegisterRequest {
-	@JsonProperty("nombreApellido")
+	@JsonProperty("nombreCompleto")
 	String nombre;
 	@JsonProperty("sexo")
 	String sexo;
@@ -18,6 +18,5 @@ public class RegisterRequest {
 	@JsonProperty("telefono")
 	String nroTelefono;
 	@JsonProperty("password")
-	String contrasena;
-	        
+	String contrasena;        
 }

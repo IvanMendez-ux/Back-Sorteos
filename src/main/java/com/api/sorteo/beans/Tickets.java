@@ -12,5 +12,6 @@ public class Tickets {
 	private Integer estado;
 	private Integer usuarioId;
 	private String codigoPago;
+	private String comprador;
 
 }

@@ -1,6 +1,9 @@
 package com.api.sorteo.service;
 
+import java.util.Date;
 import java.util.List;
+
+import org.springframework.web.multipart.MultipartFile;
 
 import com.api.sorteo.beans.*;
 
@@ -22,4 +25,10 @@ public interface SorteoService {
 	Premios getPremioById(Integer premioId);
 	
 	List<Tickets> getTicketsStatus(Integer sorteoId);
+
+	Boolean getInsertPremio(String nombre, String descripcion, String precioTicket, String totalTicket, Date fechaSorteo,
+			MultipartFile imagen);
+	
+	List<Ventas> getVentas(Integer premioId);
+	
 }

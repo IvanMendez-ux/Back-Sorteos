@@ -17,6 +17,7 @@ public class TicketsMapper implements RowMapper<Tickets> {
         ticket.setPremioId(rs.getInt("premio_id"));
         ticket.setNumero(rs.getInt("numero"));
         ticket.setEstado(rs.getInt("estado"));
+        ticket.setComprador(rs.getString("comprador"));
         
         int usuarioId = rs.getInt("usuario_id");
         if (!rs.wasNull()) {

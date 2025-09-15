@@ -2,7 +2,6 @@ package com.api.sorteo.mapper;
 
 import java.sql.ResultSet;
 import java.sql.SQLException;
-import java.util.Base64;
 
 import org.springframework.jdbc.core.RowMapper;
 
@@ -19,7 +18,8 @@ public class PremiosMapper implements RowMapper<Premios> {
 		premios.setImagen(rs.getString("imagen"));
 		premios.setPrecio(rs.getString("precio_ticket"));
 		premios.setEstado(rs.getInt("estado"));
-		premios.setCant_tickets(rs.getInt("total_tickets"));
+		premios.setCantTickets(rs.getInt("total_tickets"));
+		premios.setFechaSorteo(rs.getTimestamp("fecha_sorteo"));
 		
 		return premios;
 	}

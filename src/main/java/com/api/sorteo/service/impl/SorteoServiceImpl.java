@@ -1,5 +1,6 @@
 package com.api.sorteo.service.impl;
 
+import java.util.Date;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Random;
@@ -7,12 +8,14 @@ import java.util.Random;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
+import org.springframework.web.multipart.MultipartFile;
 
 import com.api.sorteo.beans.Clientes;
 import com.api.sorteo.beans.InvalidLoginException;
 import com.api.sorteo.beans.Sorteos;
 import com.api.sorteo.beans.Tickets;
 import com.api.sorteo.beans.Usuarios;
+import com.api.sorteo.beans.Ventas;
 import com.api.sorteo.beans.LoginRequest;
 import com.api.sorteo.beans.Premios;
 import com.api.sorteo.beans.RegisterRequest;
@@ -109,5 +112,20 @@ public class SorteoServiceImpl implements SorteoService {
 		tickets = sorteoDao.getTicketsStatus(sorteoId);
 		
 		return tickets;
+	}
+	
+	@Override
+	public Boolean getInsertPremio(String nombre, String descripcion, String precioTicket, String totalTicket, Date fechaSorteo,
+			MultipartFile imagen) {
+		Boolean register = sorteoDao.getRegister(nombre, descripcion, precioTicket, totalTicket, fechaSorteo, imagen);
+		return register;
+	}
+	
+	@Override
+	public List<Ventas> getVentas(Integer premioId) {
+		List<Ventas> ventas = new ArrayList<>();
+		ventas = sorteoDao.getVentas(premioId);
+		
+		return ventas;
 	}
 }

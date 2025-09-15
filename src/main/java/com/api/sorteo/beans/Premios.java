@@ -1,5 +1,7 @@
 package com.api.sorteo.beans;
 
+import java.sql.Timestamp;
+
 import lombok.Getter;
 import lombok.Setter;
 
@@ -12,5 +14,6 @@ public class Premios {
  String precio;
  String imagen;
  Integer estado;
- Integer cant_tickets;
+ Integer cantTickets;
+ Timestamp fechaSorteo;
 }

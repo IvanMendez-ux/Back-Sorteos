@@ -4,7 +4,9 @@ import com.api.sorteo.beans.*;
 
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestParam;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.util.Date;
 import java.util.List;
 
 import org.springframework.http.ResponseEntity;
@@ -27,4 +29,10 @@ public interface SorteoController {
 	ResponseEntity<Premios> getPremioById(@RequestParam Integer premioId);
 	
 	ResponseEntity<List<Tickets>> getTicketsStatus(@RequestParam Integer sorteoId);
+
+	ResponseEntity<Boolean> getInsertPremio(String nombre, String descripcion, String precioTicket, String totalTickets, Date fechaSorteo,
+			MultipartFile imagen);
+	
+	ResponseEntity<List<Ventas>> getVentas(Integer premioId);
+
 }
