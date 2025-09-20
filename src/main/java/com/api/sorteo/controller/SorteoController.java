@@ -8,6 +8,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.http.ResponseEntity;
 
@@ -34,5 +35,7 @@ public interface SorteoController {
 			MultipartFile imagen);
 	
 	ResponseEntity<List<Ventas>> getVentas(Integer premioId);
+	
+	ResponseEntity<Map<String, Object>>  postIniciarTransaccion(Paso1 pedido);
 
 }

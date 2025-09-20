@@ -10,8 +10,11 @@ public class CorsConfig implements WebMvcConfigurer {
 
 	@Override
 	public void addCorsMappings(CorsRegistry registry) {
-		registry.addMapping("/v1/sorteo/**").allowedOrigins("http://localhost:5173")
-				.allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS").allowedHeaders("*").allowCredentials(true);
+		 registry.addMapping("/**")                  // todas las rutas
+         .allowedOrigins("*")               // todos los orígenes
+         .allowedMethods("*")               // todos los métodos (GET, POST, PUT, DELETE, etc.)
+         .allowedHeaders("*")               // todos los headers
+         .allowCredentials(false);
 	}
 }
 

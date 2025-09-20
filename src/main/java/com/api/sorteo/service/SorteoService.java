@@ -2,6 +2,7 @@ package com.api.sorteo.service;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.web.multipart.MultipartFile;
 
@@ -30,5 +31,7 @@ public interface SorteoService {
 			MultipartFile imagen);
 	
 	List<Ventas> getVentas(Integer premioId);
+	
+	 Map<String, Object> postIniciarTransaccion(Paso1 request);
 	
 }

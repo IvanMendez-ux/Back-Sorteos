@@ -2,6 +2,7 @@ package com.api.sorteo.dao;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.web.multipart.MultipartFile;
 
@@ -34,4 +35,6 @@ public interface SorteoDAO {
 			MultipartFile imagen);
 
 	List<Ventas> getVentas(Integer premioId);
+	
+	Map<String, Object> ObtenerDatosUsuarioPagopar(String idUsuario);
 }

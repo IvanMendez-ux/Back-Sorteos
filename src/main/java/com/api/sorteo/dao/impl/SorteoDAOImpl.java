@@ -9,6 +9,7 @@ import java.util.Date;
 import java.sql.Timestamp;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -281,4 +282,18 @@ public class SorteoDAOImpl implements SorteoDAO {
 	    }
 	    return ventas;
 	}
+	
+	@Override
+    public Map<String, Object> ObtenerDatosUsuarioPagopar(String idUsuario) {
+		
+		int id = Integer.parseInt(idUsuario);
+        String sql = "SELECT nombre, correo, telefono, ci FROM usuarios WHERE id = ?";
+        
+        try {
+
+            return jdbcTemplate.queryForMap(sql, id);
+        } catch (EmptyResultDataAccessException e) {
+            return null;
+        }
+    }
 }

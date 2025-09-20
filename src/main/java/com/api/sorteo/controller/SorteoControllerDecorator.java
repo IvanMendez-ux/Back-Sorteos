@@ -1,6 +1,7 @@
 package com.api.sorteo.controller;
 
 import java.util.List;
+import java.util.Map;
 import java.util.Date;
 
 import org.slf4j.Logger;
@@ -25,6 +26,7 @@ import com.api.sorteo.beans.Tickets;
 import com.api.sorteo.beans.Usuarios;
 import com.api.sorteo.beans.Ventas;
 import com.api.sorteo.beans.LoginRequest;
+import com.api.sorteo.beans.Paso1;
 import com.api.sorteo.beans.Premios;
 import com.api.sorteo.beans.RegisterRequest;
 
@@ -135,4 +137,12 @@ public class SorteoControllerDecorator implements SorteoController {
 		return sorteoControllerDelegate.getVentas(premioId);
 	}
 	
+	@PostMapping(value = "/iniciar-transaccion", produces = {MediaType.APPLICATION_JSON_VALUE})
+	@Operation(description = "Iniciamos la transaccion con pagopar")
+	@Override
+	public ResponseEntity<Map<String, Object>>  postIniciarTransaccion(@RequestBody Paso1 pedido) {
+		
+		ResponseEntity<Map<String, Object>> respuesta = sorteoControllerDelegate.postIniciarTransaccion(pedido);
+		return respuesta;
+	}
 }

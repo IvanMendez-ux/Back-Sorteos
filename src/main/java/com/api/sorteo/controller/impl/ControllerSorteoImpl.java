@@ -2,6 +2,7 @@ package com.api.sorteo.controller.impl;
 
 import java.util.Date;
 import java.util.List;
+import java.util.Map;
 
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -13,6 +14,7 @@ import com.api.sorteo.beans.Tickets;
 import com.api.sorteo.beans.Usuarios;
 import com.api.sorteo.beans.Ventas;
 import com.api.sorteo.beans.LoginRequest;
+import com.api.sorteo.beans.Paso1;
 import com.api.sorteo.beans.Premios;
 import com.api.sorteo.beans.RegisterRequest;
 import com.api.sorteo.controller.SorteoController;
@@ -100,4 +102,13 @@ public class ControllerSorteoImpl implements SorteoController {
 
 		return ResponseEntity.ok(result);
 	}
+	
+	@Override
+	public ResponseEntity<Map<String, Object>>  postIniciarTransaccion(Paso1 pedido) {
+		
+		
+		 Map<String, Object> result = sorteoService.postIniciarTransaccion(pedido);
+		return ResponseEntity.ok(result);
+	}
+
 }
